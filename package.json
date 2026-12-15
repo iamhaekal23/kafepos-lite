@@ -1,0 +1,17 @@
+{
+  "name": "kafepos-lite",
+  "version": "1.0.0",
+  "description": "Aplikasi Kasir dan Inventaris UMKM/Kafe (Software Baseline v1.0)",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js"
+  },
+  "keywords": ["pos", "umkm", "nodejs", "express", "sqlite"],
+  "author": "Kelompok 6 - Pemeliharaan Perangkat Lunak",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.1",
+    "sqlite3": "^5.1.7"
+  }
+}
