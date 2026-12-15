@@ -1,0 +1,41 @@
+<%- include('partials/header', { title: 'Riwayat Transaksi' }) %>
+
+<h1>Riwayat Transaksi</h1>
+
+<div class="card">
+  <table>
+    <thead>
+      <tr>
+        <th>No. Nota</th>
+        <th>Waktu Transaksi</th>
+        <th class="text-right">Subtotal</th>
+        <th class="text-right">Diskon (%)</th>
+        <th class="text-right">Pajak (10%)</th>
+        <th class="text-right">Total Bayar</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (transactions.length === 0) { %>
+        <tr>
+          <td colspan="7">Belum ada riwayat transaksi.</td>
+        </tr>
+      <% } %>
+      <% transactions.forEach((trx) => { %>
+        <tr>
+          <td><strong><%= trx.invoice_no %></strong></td>
+          <td><%= trx.created_at %></td>
+          <td class="text-right"><%= formatRupiah(trx.subtotal) %></td>
+          <td class="text-right"><%= trx.discount_percent %>%</td>
+          <td class="text-right"><%= formatRupiah(trx.tax) %></td>
+          <td class="text-right"><strong><%= formatRupiah(trx.total) %></strong></td>
+          <td>
+            <a href="/transactions/<%= trx.id %>" class="btn btn-secondary btn-sm">Lihat Struk</a>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('partials/footer') %>

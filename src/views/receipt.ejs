@@ -1,0 +1,60 @@
+<%- include('partials/header', { title: 'Detail Struk' }) %>
+
+<h1>Detail Struk Transaksi</h1>
+
+<div class="card">
+  <div class="receipt-meta">
+    <div>
+      <strong>No. Nota:</strong> <%= transaction.invoice_no %><br>
+      <strong>Waktu:</strong> <%= transaction.created_at %>
+    </div>
+    <div>
+      <a href="/transactions" class="btn btn-secondary btn-sm">Kembali ke Riwayat</a>
+      <a href="/cashier" class="btn btn-sm">Transaksi Baru</a>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Kode</th>
+        <th>Nama Menu</th>
+        <th class="text-right">Harga Satuan</th>
+        <th class="text-right">Qty</th>
+        <th class="text-right">Subtotal Item</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% items.forEach((item) => { %>
+        <tr>
+          <td><%= item.product_code %></td>
+          <td><%= item.product_name %></td>
+          <td class="text-right"><%= formatRupiah(item.unit_price) %></td>
+          <td class="text-right"><%= item.qty %></td>
+          <td class="text-right"><%= formatRupiah(item.line_total) %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+  <div class="summary-box">
+    <div class="summary-row">
+      <span>Subtotal</span>
+      <span><%= formatRupiah(transaction.subtotal) %></span>
+    </div>
+    <div class="summary-row">
+      <span>Diskon (<%= transaction.discount_percent %>%)</span>
+      <span>- <%= formatRupiah(transaction.subtotal * (transaction.discount_percent / 100)) %></span>
+    </div>
+    <div class="summary-row">
+      <span>Pajak (10%)</span>
+      <span><%= formatRupiah(transaction.tax) %></span>
+    </div>
+    <div class="summary-row total">
+      <span>Total Bayar</span>
+      <span><%= formatRupiah(transaction.total) %></span>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,58 @@
+<%- include('partials/header', { title: 'Dashboard' }) %>
+
+<h1>Dashboard Operasional Kafe</h1>
+
+<div class="grid-3">
+  <div class="stat-card">
+    <div class="stat-label">Total Menu Terdaftar</div>
+    <div class="stat-value"><%= totalProducts %> Item</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Transaksi Hari Ini</div>
+    <div class="stat-value"><%= todayTransactions %> Nota</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Omzet Hari Ini</div>
+    <div class="stat-value"><%= formatRupiah(todayRevenue) %></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="receipt-meta">
+    <h2>5 Transaksi Terakhir</h2>
+    <a href="/cashier" class="btn">+ Transaksi Baru</a>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>No. Nota</th>
+        <th>Waktu</th>
+        <th class="text-right">Subtotal</th>
+        <th class="text-right">Diskon</th>
+        <th class="text-right">Total Bayar</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (recentTransactions.length === 0) { %>
+        <tr>
+          <td colspan="6">Belum ada transaksi tercatat.</td>
+        </tr>
+      <% } %>
+      <% recentTransactions.forEach((trx) => { %>
+        <tr>
+          <td><strong><%= trx.invoice_no %></strong></td>
+          <td><%= trx.created_at %></td>
+          <td class="text-right"><%= formatRupiah(trx.subtotal) %></td>
+          <td class="text-right"><%= trx.discount_percent %>%</td>
+          <td class="text-right"><strong><%= formatRupiah(trx.total) %></strong></td>
+          <td>
+            <a href="/transactions/<%= trx.id %>" class="btn btn-secondary btn-sm">Detail</a>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('partials/footer') %>

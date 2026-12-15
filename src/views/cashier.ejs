@@ -1,0 +1,109 @@
+<%- include('partials/header', { title: 'Kasir' }) %>
+
+<h1>Transaksi Kasir</h1>
+
+<% if (error) { %>
+  <div class="alert alert-error"><%= error %></div>
+<% } %>
+<% if (success) { %>
+  <div class="alert alert-success"><%= success %></div>
+<% } %>
+
+<form action="/transactions" method="POST" class="card">
+  <h2>Pilih Menu Pesanan</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Kode</th>
+        <th>Nama Menu</th>
+        <th>Kategori</th>
+        <th class="text-right">Harga</th>
+        <th class="text-right">Stok</th>
+        <th>Qty Beli</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% products.forEach((p) => { %>
+        <tr>
+          <td><strong><%= p.code %></strong></td>
+          <td><%= p.name %></td>
+          <td><%= p.category %></td>
+          <td class="text-right"><%= formatRupiah(p.price) %></td>
+          <td class="text-right <%= p.stock <= 5 ? 'stock-low' : '' %>"><%= p.stock %></td>
+          <td>
+            <input type="hidden" name="product_id" value="<%= p.id %>">
+            <input
+              type="number"
+              name="qty"
+              value="0"
+              class="qty-input"
+              data-price="<%= p.price %>"
+              oninput="recalculateTotal()"
+            >
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+  <div class="summary-box">
+    <div class="form-group" style="margin-bottom: 0.75rem;">
+      <label for="discount_percent">Diskon (%)</label>
+      <input
+        type="number"
+        step="0.1"
+        id="discount_percent"
+        name="discount_percent"
+        value="0"
+        oninput="recalculateTotal()"
+      >
+    </div>
+    <div class="summary-row">
+      <span>Subtotal</span>
+      <span id="preview-subtotal">Rp 0</span>
+    </div>
+    <div class="summary-row">
+      <span>Diskon</span>
+      <span id="preview-discount">Rp 0</span>
+    </div>
+    <div class="summary-row">
+      <span>Pajak (10%)</span>
+      <span id="preview-tax">Rp 0</span>
+    </div>
+    <div class="summary-row total">
+      <span>Total Bayar</span>
+      <span id="preview-total">Rp 0</span>
+    </div>
+    <button type="submit" class="btn" style="width: 100%; margin-top: 0.75rem;">
+      Proses & Simpan Transaksi
+    </button>
+  </div>
+</form>
+
+<script>
+  function formatIdr(val) {
+    return 'Rp ' + Math.round(val).toLocaleString('id-ID');
+  }
+
+  function recalculateTotal() {
+    const qtyInputs = document.querySelectorAll('.qty-input');
+    let subtotal = 0;
+    qtyInputs.forEach((input) => {
+      const qty = parseInt(input.value, 10) || 0;
+      const price = parseFloat(input.dataset.price) || 0;
+      subtotal += qty * price;
+    });
+
+    const discountPercent = parseFloat(document.getElementById('discount_percent').value) || 0;
+    const discountAmount = subtotal * (discountPercent / 100);
+    const tax = subtotal * 0.10;
+    const total = subtotal - discountAmount + tax;
+
+    document.getElementById('preview-subtotal').textContent = formatIdr(subtotal);
+    document.getElementById('preview-discount').textContent = '- ' + formatIdr(discountAmount);
+    document.getElementById('preview-tax').textContent = formatIdr(tax);
+    document.getElementById('preview-total').textContent = formatIdr(total);
+  }
+</script>
+
+<%- include('partials/footer') %>
