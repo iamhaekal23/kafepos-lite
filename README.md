@@ -1,23 +1,26 @@
-# KafePOS Lite — Sistem Kasir & Inventaris UMKM/Kafe
+# KafePOS Lite
 
-Proyek ini merupakan perangkat lunak *baseline* (`v1.0-baseline`) untuk Tugas Besar mata kuliah **Pemeliharaan Perangkat Lunak** — **Kelompok 6**.
+Aplikasi kasir (*Point of Sale*) dan manajemen inventaris berbasis web yang ringan untuk operasional UMKM dan kedai kopi.
 
-## Anggota Kelompok 6
-| NRP | Nama |
-| :--- | :--- |
-| 233040130 | Roy Martin Silaban |
-| 233040116 | Haekal Khadafy |
-| 233040123 | Fikri Lazuardi Fadilla |
-| 233040121 | Azmii Rohmatullah |
+## Fitur Utama
+- **Dashboard Operasional**: Ringkasan jumlah menu aktif, total transaksi harian, omzet harian, dan 5 transaksi terakhir.
+- **Manajemen Produk & Stok**: Tambah, lihat, ubah, dan hapus data menu beserta kategori, harga, dan stok.
+- **Transaksi Kasir**: Pemilihan multi-item pesanan, input diskon persentase, pratinjau perhitungan otomatis, serta pembaruan stok.
+- **Riwayat & Struk Transaksi**: Daftar seluruh nota transaksi lengkap dengan rincian item dan tampilan struk siap cetak.
 
-## Teknologi Baseline (v1.0)
-- **Runtime & Framework**: Node.js + Express.js
-- **View Engine**: EJS
-- **Database**: SQLite (`data/kafepos.db`)
+## Teknologi
+- **Backend**: Node.js & Express.js
+- **Template Engine**: EJS (*Embedded JavaScript*)
+- **Basis Data**: SQLite (`data/kafepos.db`)
 
-## Cara Menjalankan
-```bash
-npm install
-npm start
-```
-Akses aplikasi melalui peramban di `http://localhost:3000`.
+## Instalasi & Cara Menjalankan
+1. Pastikan **Node.js** (v18 atau lebih baru) sudah terpasang.
+2. Instal seluruh dependensi:
+   ```bash
+   npm install
+   ```
+3. Jalankan server aplikasi:
+   ```bash
+   npm start
+   ```
+4. Buka peramban dan akses `http://localhost:3000`.
