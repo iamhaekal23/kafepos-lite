@@ -1,6 +1,12 @@
-<%- include('partials/header', { title: 'Edit Produk' }) %>
+<%- include('partials/header', { title: 'Edit Produk', activePage: 'products' }) %>
 
-<h1>Edit Produk</h1>
+<div class="page-header">
+  <div>
+    <h1>Edit Data Produk</h1>
+    <p class="page-subtitle">Perbarui informasi menu <strong><%= product.name %></strong> (<%= product.code %>).</p>
+  </div>
+  <a href="/products" class="btn btn-secondary">Kembali</a>
+</div>
 
 <div class="card">
   <form action="/products/<%= product.id %>/update" method="POST" class="form-grid">
@@ -28,8 +34,8 @@
       <label for="stock">Stok</label>
       <input type="number" id="stock" name="stock" value="<%= product.stock %>" required>
     </div>
-    <div class="form-group">
-      <button type="submit" class="btn">Simpan Perubahan</button>
+    <div class="form-group actions">
+      <button type="submit" class="btn btn-accent">Simpan Perubahan</button>
       <a href="/products" class="btn btn-secondary">Batal</a>
     </div>
   </form>

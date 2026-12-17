@@ -1,6 +1,11 @@
-<%- include('partials/header', { title: 'Manajemen Produk' }) %>
+<%- include('partials/header', { title: 'Manajemen Produk', activePage: 'products' }) %>
 
-<h1>Manajemen Produk & Stok</h1>
+<div class="page-header">
+  <div>
+    <h1>Manajemen Produk &amp; Stok</h1>
+    <p class="page-subtitle">Kelola katalog menu, harga jual, dan ketersediaan stok harian.</p>
+  </div>
+</div>
 
 <% if (error) { %>
   <div class="alert alert-error"><%= error %></div>
@@ -10,7 +15,7 @@
 <% } %>
 
 <div class="card">
-  <h2>Tambah Produk Baru</h2>
+  <h2>Tambah Menu Baru</h2>
   <form action="/products" method="POST" class="form-grid">
     <div class="form-group">
       <label for="code">Kode Produk</label>
@@ -37,49 +42,63 @@
       <input type="number" id="stock" name="stock" placeholder="15" required>
     </div>
     <div class="form-group">
-      <button type="submit" class="btn">Simpan Produk</button>
+      <button type="submit" class="btn btn-accent" style="width: 100%;">+ Simpan Produk</button>
     </div>
   </form>
 </div>
 
 <div class="card">
-  <h2>Daftar Menu Kafe</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>Kode</th>
-        <th>Nama Menu</th>
-        <th>Kategori</th>
-        <th class="text-right">Harga</th>
-        <th class="text-right">Stok</th>
-        <th>Aksi</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% if (products.length === 0) { %>
+  <div class="card-header">
+    <h2>Daftar Menu Kafe</h2>
+    <span class="page-subtitle"><%= products.length %> produk terdaftar</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
         <tr>
-          <td colspan="6">Belum ada data produk.</td>
+          <th>Kode</th>
+          <th>Nama Menu</th>
+          <th>Kategori</th>
+          <th class="text-right">Harga</th>
+          <th class="text-right">Stok</th>
+          <th>Aksi</th>
         </tr>
-      <% } %>
-      <% products.forEach((p) => { %>
-        <tr>
-          <td><strong><%= p.code %></strong></td>
-          <td><%= p.name %></td>
-          <td><%= p.category %></td>
-          <td class="text-right"><%= formatRupiah(p.price) %></td>
-          <td class="text-right <%= p.stock <= 5 ? 'stock-low' : '' %>"><%= p.stock %></td>
-          <td>
-            <div class="actions">
-              <a href="/products/<%= p.id %>/edit" class="btn btn-secondary btn-sm">Edit</a>
-              <form action="/products/<%= p.id %>/delete" method="POST" class="inline-form" onsubmit="return confirm('Hapus produk ini?')">
-                <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
-              </form>
-            </div>
-          </td>
-        </tr>
-      <% }) %>
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        <% if (products.length === 0) { %>
+          <tr>
+            <td colspan="6" class="empty-state">Belum ada data produk.</td>
+          </tr>
+        <% } %>
+        <% products.forEach((p) => { %>
+          <%
+            const badgeClass = p.category === 'Kopi'
+              ? 'badge-kopi'
+              : (p.category === 'Non-Kopi' ? 'badge-nonkopi' : 'badge-makanan');
+          %>
+          <tr>
+            <td><span class="code-chip"><%= p.code %></span></td>
+            <td><strong><%= p.name %></strong></td>
+            <td><span class="badge <%= badgeClass %>"><%= p.category %></span></td>
+            <td class="text-right"><%= formatRupiah(p.price) %></td>
+            <td class="text-right">
+              <span class="badge <%= p.stock <= 5 ? 'badge-stock-low' : 'badge-stock-ok' %>">
+                <%= p.stock %> pcs
+              </span>
+            </td>
+            <td>
+              <div class="actions">
+                <a href="/products/<%= p.id %>/edit" class="btn btn-secondary btn-sm">Edit</a>
+                <form action="/products/<%= p.id %>/delete" method="POST" class="inline-form" onsubmit="return confirm('Hapus produk ini?')">
+                  <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
 </div>
 
 <%- include('partials/footer') %>

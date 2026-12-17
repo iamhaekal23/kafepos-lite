@@ -1,54 +1,66 @@
-<%- include('partials/header', { title: 'Detail Struk' }) %>
+<%- include('partials/header', { title: 'Detail Struk', activePage: 'transactions' }) %>
 
-<h1>Detail Struk Transaksi</h1>
+<div class="page-header no-print">
+  <div>
+    <h1>Detail Struk Transaksi</h1>
+    <p class="page-subtitle">Rincian item pesanan untuk nota <%= transaction.invoice_no %>.</p>
+  </div>
+  <div class="actions">
+    <a href="/transactions" class="btn btn-secondary">Kembali</a>
+    <button type="button" onclick="window.print()" class="btn">Cetak Struk</button>
+    <a href="/cashier" class="btn btn-accent">Transaksi Baru</a>
+  </div>
+</div>
 
-<div class="card">
-  <div class="receipt-meta">
+<div class="card receipt-card">
+  <div class="receipt-header">
     <div>
-      <strong>No. Nota:</strong> <%= transaction.invoice_no %><br>
-      <strong>Waktu:</strong> <%= transaction.created_at %>
+      <div class="receipt-brand">&#9749; KafePOS Lite</div>
+      <div class="receipt-meta-text">Bukti Pembayaran Resmi</div>
     </div>
-    <div>
-      <a href="/transactions" class="btn btn-secondary btn-sm">Kembali ke Riwayat</a>
-      <a href="/cashier" class="btn btn-sm">Transaksi Baru</a>
+    <div class="text-right">
+      <div><span class="code-chip"><%= transaction.invoice_no %></span></div>
+      <div class="receipt-meta-text"><%= transaction.created_at %></div>
     </div>
   </div>
 
-  <table>
-    <thead>
-      <tr>
-        <th>Kode</th>
-        <th>Nama Menu</th>
-        <th class="text-right">Harga Satuan</th>
-        <th class="text-right">Qty</th>
-        <th class="text-right">Subtotal Item</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% items.forEach((item) => { %>
+  <div class="table-wrap">
+    <table>
+      <thead>
         <tr>
-          <td><%= item.product_code %></td>
-          <td><%= item.product_name %></td>
-          <td class="text-right"><%= formatRupiah(item.unit_price) %></td>
-          <td class="text-right"><%= item.qty %></td>
-          <td class="text-right"><%= formatRupiah(item.line_total) %></td>
+          <th>Kode</th>
+          <th>Nama Menu</th>
+          <th class="text-right">Harga Satuan</th>
+          <th class="text-right">Qty</th>
+          <th class="text-right">Subtotal Item</th>
         </tr>
-      <% }) %>
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        <% items.forEach((item) => { %>
+          <tr>
+            <td><span class="code-chip"><%= item.product_code %></span></td>
+            <td><strong><%= item.product_name %></strong></td>
+            <td class="text-right"><%= formatRupiah(item.unit_price) %></td>
+            <td class="text-right"><%= item.qty %></td>
+            <td class="text-right"><strong><%= formatRupiah(item.line_total) %></strong></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
 
-  <div class="summary-box">
+  <div class="receipt-summary">
     <div class="summary-row">
       <span>Subtotal</span>
-      <span><%= formatRupiah(transaction.subtotal) %></span>
+      <strong><%= formatRupiah(transaction.subtotal) %></strong>
     </div>
     <div class="summary-row">
       <span>Diskon (<%= transaction.discount_percent %>%)</span>
-      <span>- <%= formatRupiah(transaction.subtotal * (transaction.discount_percent / 100)) %></span>
+      <strong>- <%= formatRupiah(transaction.subtotal * (transaction.discount_percent / 100)) %></strong>
     </div>
     <div class="summary-row">
       <span>Pajak (10%)</span>
-      <span><%= formatRupiah(transaction.tax) %></span>
+      <strong><%= formatRupiah(transaction.tax) %></strong>
     </div>
     <div class="summary-row total">
       <span>Total Bayar</span>

@@ -1,58 +1,69 @@
-<%- include('partials/header', { title: 'Dashboard' }) %>
+<%- include('partials/header', { title: 'Dashboard', activePage: 'dashboard' }) %>
 
-<h1>Dashboard Operasional Kafe</h1>
+<div class="page-header">
+  <div>
+    <h1>Dashboard Operasional</h1>
+    <p class="page-subtitle">Ringkasan inventaris menu dan penjualan kedai hari ini.</p>
+  </div>
+  <a href="/cashier" class="btn btn-accent">+ Transaksi Baru</a>
+</div>
 
 <div class="grid-3">
   <div class="stat-card">
-    <div class="stat-label">Total Menu Terdaftar</div>
+    <div class="stat-label">Total Menu Aktif</div>
     <div class="stat-value"><%= totalProducts %> Item</div>
+    <div class="stat-hint">Tersedia di katalog produk</div>
   </div>
   <div class="stat-card">
     <div class="stat-label">Transaksi Hari Ini</div>
     <div class="stat-value"><%= todayTransactions %> Nota</div>
+    <div class="stat-hint">Total pesanan tercatat hari ini</div>
   </div>
   <div class="stat-card">
     <div class="stat-label">Omzet Hari Ini</div>
     <div class="stat-value"><%= formatRupiah(todayRevenue) %></div>
+    <div class="stat-hint">Akumulasi total pembayaran</div>
   </div>
 </div>
 
 <div class="card">
-  <div class="receipt-meta">
+  <div class="card-header">
     <h2>5 Transaksi Terakhir</h2>
-    <a href="/cashier" class="btn">+ Transaksi Baru</a>
+    <a href="/transactions" class="btn btn-secondary btn-sm">Lihat Semua Riwayat</a>
   </div>
-  <table>
-    <thead>
-      <tr>
-        <th>No. Nota</th>
-        <th>Waktu</th>
-        <th class="text-right">Subtotal</th>
-        <th class="text-right">Diskon</th>
-        <th class="text-right">Total Bayar</th>
-        <th>Aksi</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% if (recentTransactions.length === 0) { %>
+  <div class="table-wrap">
+    <table>
+      <thead>
         <tr>
-          <td colspan="6">Belum ada transaksi tercatat.</td>
+          <th>No. Nota</th>
+          <th>Waktu</th>
+          <th class="text-right">Subtotal</th>
+          <th class="text-right">Diskon</th>
+          <th class="text-right">Total Bayar</th>
+          <th>Aksi</th>
         </tr>
-      <% } %>
-      <% recentTransactions.forEach((trx) => { %>
-        <tr>
-          <td><strong><%= trx.invoice_no %></strong></td>
-          <td><%= trx.created_at %></td>
-          <td class="text-right"><%= formatRupiah(trx.subtotal) %></td>
-          <td class="text-right"><%= trx.discount_percent %>%</td>
-          <td class="text-right"><strong><%= formatRupiah(trx.total) %></strong></td>
-          <td>
-            <a href="/transactions/<%= trx.id %>" class="btn btn-secondary btn-sm">Detail</a>
-          </td>
-        </tr>
-      <% }) %>
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        <% if (recentTransactions.length === 0) { %>
+          <tr>
+            <td colspan="6" class="empty-state">Belum ada transaksi tercatat. Mulai dari menu Kasir.</td>
+          </tr>
+        <% } %>
+        <% recentTransactions.forEach((trx) => { %>
+          <tr>
+            <td><span class="code-chip"><%= trx.invoice_no %></span></td>
+            <td><%= trx.created_at %></td>
+            <td class="text-right"><%= formatRupiah(trx.subtotal) %></td>
+            <td class="text-right"><%= trx.discount_percent %>%</td>
+            <td class="text-right"><strong><%= formatRupiah(trx.total) %></strong></td>
+            <td>
+              <a href="/transactions/<%= trx.id %>" class="btn btn-secondary btn-sm">Detail Struk</a>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
 </div>
 
 <%- include('partials/footer') %>

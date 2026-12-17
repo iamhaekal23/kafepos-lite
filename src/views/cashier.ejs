@@ -1,6 +1,11 @@
-<%- include('partials/header', { title: 'Kasir' }) %>
+<%- include('partials/header', { title: 'Kasir', activePage: 'cashier' }) %>
 
-<h1>Transaksi Kasir</h1>
+<div class="page-header">
+  <div>
+    <h1>Transaksi Kasir</h1>
+    <p class="page-subtitle">Masukkan jumlah pesanan pada katalog menu untuk menghitung dan menyimpan nota.</p>
+  </div>
+</div>
 
 <% if (error) { %>
   <div class="alert alert-error"><%= error %></div>
@@ -9,45 +14,62 @@
   <div class="alert alert-success"><%= success %></div>
 <% } %>
 
-<form action="/transactions" method="POST" class="card">
-  <h2>Pilih Menu Pesanan</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>Kode</th>
-        <th>Nama Menu</th>
-        <th>Kategori</th>
-        <th class="text-right">Harga</th>
-        <th class="text-right">Stok</th>
-        <th>Qty Beli</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% products.forEach((p) => { %>
-        <tr>
-          <td><strong><%= p.code %></strong></td>
-          <td><%= p.name %></td>
-          <td><%= p.category %></td>
-          <td class="text-right"><%= formatRupiah(p.price) %></td>
-          <td class="text-right <%= p.stock <= 5 ? 'stock-low' : '' %>"><%= p.stock %></td>
-          <td>
-            <input type="hidden" name="product_id" value="<%= p.id %>">
-            <input
-              type="number"
-              name="qty"
-              value="0"
-              class="qty-input"
-              data-price="<%= p.price %>"
-              oninput="recalculateTotal()"
-            >
-          </td>
-        </tr>
-      <% }) %>
-    </tbody>
-  </table>
+<form action="/transactions" method="POST" class="cashier-layout">
+  <div class="card" style="margin-bottom: 0;">
+    <div class="card-header">
+      <h2>Pilih Menu Pesanan</h2>
+      <span class="page-subtitle">Isi Qty untuk item yang dipesan</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Kode</th>
+            <th>Nama Menu</th>
+            <th>Kategori</th>
+            <th class="text-right">Harga</th>
+            <th class="text-right">Stok</th>
+            <th class="text-right">Qty</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% products.forEach((p) => { %>
+            <%
+              const badgeClass = p.category === 'Kopi'
+                ? 'badge-kopi'
+                : (p.category === 'Non-Kopi' ? 'badge-nonkopi' : 'badge-makanan');
+            %>
+            <tr>
+              <td><span class="code-chip"><%= p.code %></span></td>
+              <td><strong><%= p.name %></strong></td>
+              <td><span class="badge <%= badgeClass %>"><%= p.category %></span></td>
+              <td class="text-right"><%= formatRupiah(p.price) %></td>
+              <td class="text-right">
+                <span class="badge <%= p.stock <= 5 ? 'badge-stock-low' : 'badge-stock-ok' %>">
+                  <%= p.stock %>
+                </span>
+              </td>
+              <td class="text-right">
+                <input type="hidden" name="product_id" value="<%= p.id %>">
+                <input
+                  type="number"
+                  name="qty"
+                  value="0"
+                  class="qty-input"
+                  data-price="<%= p.price %>"
+                  oninput="recalculateTotal()"
+                >
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
 
-  <div class="summary-box">
-    <div class="form-group" style="margin-bottom: 0.75rem;">
+  <aside class="summary-panel">
+    <h2>Ringkasan Pembayaran</h2>
+    <div class="form-group">
       <label for="discount_percent">Diskon (%)</label>
       <input
         type="number"
@@ -58,26 +80,30 @@
         oninput="recalculateTotal()"
       >
     </div>
+
+    <hr class="summary-divider">
+
     <div class="summary-row">
       <span>Subtotal</span>
-      <span id="preview-subtotal">Rp 0</span>
+      <strong id="preview-subtotal">Rp 0</strong>
     </div>
     <div class="summary-row">
-      <span>Diskon</span>
-      <span id="preview-discount">Rp 0</span>
+      <span>Potongan Diskon</span>
+      <strong id="preview-discount">- Rp 0</strong>
     </div>
     <div class="summary-row">
       <span>Pajak (10%)</span>
-      <span id="preview-tax">Rp 0</span>
+      <strong id="preview-tax">Rp 0</strong>
     </div>
     <div class="summary-row total">
       <span>Total Bayar</span>
       <span id="preview-total">Rp 0</span>
     </div>
-    <button type="submit" class="btn" style="width: 100%; margin-top: 0.75rem;">
-      Proses & Simpan Transaksi
+
+    <button type="submit" class="btn btn-accent btn-block">
+      Proses &amp; Simpan Transaksi
     </button>
-  </div>
+  </aside>
 </form>
 
 <script>
