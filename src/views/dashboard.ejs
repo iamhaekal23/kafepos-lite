@@ -5,31 +5,61 @@
     <h1>Dashboard Operasional</h1>
     <p class="page-subtitle">Ringkasan inventaris menu dan penjualan kedai hari ini.</p>
   </div>
-  <a href="/cashier" class="btn btn-accent">+ Transaksi Baru</a>
+  <a href="/cashier" class="btn btn-accent">
+    Transaksi Baru
+  </a>
 </div>
 
 <div class="grid-3">
   <div class="stat-card">
-    <div class="stat-label">Total Menu Aktif</div>
-    <div class="stat-value"><%= totalProducts %> Item</div>
-    <div class="stat-hint">Tersedia di katalog produk</div>
+    <div class="stat-content">
+      <div class="stat-label">Total Menu Aktif</div>
+      <div class="stat-value"><%= totalProducts %> Item</div>
+      <div class="stat-hint">Tersedia di katalog produk</div>
+    </div>
+    <div class="stat-icon icon-menu" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+      </svg>
+    </div>
   </div>
+
   <div class="stat-card">
-    <div class="stat-label">Transaksi Hari Ini</div>
-    <div class="stat-value"><%= todayTransactions %> Nota</div>
-    <div class="stat-hint">Total pesanan tercatat hari ini</div>
+    <div class="stat-content">
+      <div class="stat-label">Transaksi Hari Ini</div>
+      <div class="stat-value"><%= todayTransactions %> Nota</div>
+      <div class="stat-hint">Total pesanan tercatat hari ini</div>
+    </div>
+    <div class="stat-icon icon-trx" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/>
+        <path d="M8 7h8"/>
+        <path d="M8 11h8"/>
+        <path d="M8 15h5"/>
+      </svg>
+    </div>
   </div>
+
   <div class="stat-card">
-    <div class="stat-label">Omzet Hari Ini</div>
-    <div class="stat-value"><%= formatRupiah(todayRevenue) %></div>
-    <div class="stat-hint">Akumulasi total pembayaran</div>
+    <div class="stat-content">
+      <div class="stat-label">Omzet Hari Ini</div>
+      <div class="stat-value"><%= formatRupiah(todayRevenue) %></div>
+      <div class="stat-hint">Akumulasi total pembayaran</div>
+    </div>
+    <div class="stat-icon icon-revenue" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+        <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+      </svg>
+    </div>
   </div>
 </div>
 
-<div class="card">
+<div class="card card-flush">
   <div class="card-header">
     <h2>5 Transaksi Terakhir</h2>
-    <a href="/transactions" class="btn btn-secondary btn-sm">Lihat Semua Riwayat</a>
+    <a href="/transactions" class="btn-soft">Lihat Semua Riwayat</a>
   </div>
   <div class="table-wrap">
     <table>
@@ -40,13 +70,27 @@
           <th class="text-right">Subtotal</th>
           <th class="text-right">Diskon</th>
           <th class="text-right">Total Bayar</th>
-          <th>Aksi</th>
+          <th class="text-right">Aksi</th>
         </tr>
       </thead>
       <tbody>
         <% if (recentTransactions.length === 0) { %>
           <tr>
-            <td colspan="6" class="empty-state">Belum ada transaksi tercatat. Mulai dari menu Kasir.</td>
+            <td colspan="6" style="padding: 0;">
+              <div class="empty-state-box">
+                <div class="empty-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <line x1="10" y1="9" x2="8" y2="9"/>
+                  </svg>
+                </div>
+                <div class="empty-title">Belum ada transaksi tercatat.</div>
+                <div class="empty-desc">Mulai dari menu Kasir.</div>
+              </div>
+            </td>
           </tr>
         <% } %>
         <% recentTransactions.forEach((trx) => { %>
@@ -56,8 +100,8 @@
             <td class="text-right"><%= formatRupiah(trx.subtotal) %></td>
             <td class="text-right"><%= trx.discount_percent %>%</td>
             <td class="text-right"><strong><%= formatRupiah(trx.total) %></strong></td>
-            <td>
-              <a href="/transactions/<%= trx.id %>" class="btn btn-secondary btn-sm">Detail Struk</a>
+            <td class="text-right">
+              <a href="/transactions/<%= trx.id %>" class="btn-soft">Detail Struk</a>
             </td>
           </tr>
         <% }) %>

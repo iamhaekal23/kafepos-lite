@@ -3,20 +3,33 @@
 <div class="page-header no-print">
   <div>
     <h1>Detail Struk Transaksi</h1>
-    <p class="page-subtitle">Rincian item pesanan untuk nota <%= transaction.invoice_no %>.</p>
+    <p class="page-subtitle">Rincian item pesanan untuk nota <strong><%= transaction.invoice_no %></strong>.</p>
   </div>
   <div class="actions">
     <a href="/transactions" class="btn btn-secondary">Kembali</a>
     <button type="button" onclick="window.print()" class="btn">Cetak Struk</button>
-    <a href="/cashier" class="btn btn-accent">Transaksi Baru</a>
+    <a href="/cashier" class="btn btn-accent">
+      Transaksi Baru
+    </a>
   </div>
 </div>
 
-<div class="card receipt-card">
-  <div class="receipt-header">
-    <div>
-      <div class="receipt-brand">&#9749; KafePOS Lite</div>
-      <div class="receipt-meta-text">Bukti Pembayaran Resmi</div>
+<div class="card card-flush receipt-card">
+  <div class="receipt-card-top">
+    <div class="receipt-brand-row">
+      <span class="section-icon icon-add" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+          <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+          <line x1="6" y1="2" x2="6" y2="4"/>
+          <line x1="10" y1="2" x2="10" y2="4"/>
+          <line x1="14" y1="2" x2="14" y2="4"/>
+        </svg>
+      </span>
+      <div>
+        <div class="receipt-brand">KafePOS Lite</div>
+        <div class="receipt-meta-text">Bukti Pembayaran Resmi</div>
+      </div>
     </div>
     <div class="text-right">
       <div><span class="code-chip"><%= transaction.invoice_no %></span></div>
@@ -31,7 +44,7 @@
           <th>Kode</th>
           <th>Nama Menu</th>
           <th class="text-right">Harga Satuan</th>
-          <th class="text-right">Qty</th>
+          <th class="text-center">Qty</th>
           <th class="text-right">Subtotal Item</th>
         </tr>
       </thead>
@@ -41,30 +54,34 @@
             <td><span class="code-chip"><%= item.product_code %></span></td>
             <td><strong><%= item.product_name %></strong></td>
             <td class="text-right"><%= formatRupiah(item.unit_price) %></td>
-            <td class="text-right"><%= item.qty %></td>
-            <td class="text-right"><strong><%= formatRupiah(item.line_total) %></strong></td>
+            <td class="text-center"><%= item.qty %></td>
+            <td class="text-right price-cell"><%= formatRupiah(item.line_total) %></td>
           </tr>
         <% }) %>
       </tbody>
     </table>
   </div>
 
-  <div class="receipt-summary">
-    <div class="summary-row">
-      <span>Subtotal</span>
-      <strong><%= formatRupiah(transaction.subtotal) %></strong>
-    </div>
-    <div class="summary-row">
-      <span>Diskon (<%= transaction.discount_percent %>%)</span>
-      <strong>- <%= formatRupiah(transaction.subtotal * (transaction.discount_percent / 100)) %></strong>
-    </div>
-    <div class="summary-row">
-      <span>Pajak (10%)</span>
-      <strong><%= formatRupiah(transaction.tax) %></strong>
-    </div>
-    <div class="summary-row total">
-      <span>Total Bayar</span>
-      <span><%= formatRupiah(transaction.total) %></span>
+  <div class="receipt-card-bottom">
+    <div class="receipt-summary-box">
+      <div class="summary-breakdown">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <strong><%= formatRupiah(transaction.subtotal) %></strong>
+        </div>
+        <div class="summary-row">
+          <span>Diskon (<%= transaction.discount_percent %>%)</span>
+          <strong class="summary-discount-val">- <%= formatRupiah(transaction.subtotal * (transaction.discount_percent / 100)) %></strong>
+        </div>
+        <div class="summary-row">
+          <span>Pajak (10%)</span>
+          <strong><%= formatRupiah(transaction.tax) %></strong>
+        </div>
+      </div>
+      <div class="summary-total-row" style="margin-bottom: 0;">
+        <span class="summary-total-label">Total Bayar</span>
+        <span class="summary-total-value"><%= formatRupiah(transaction.total) %></span>
+      </div>
     </div>
   </div>
 </div>

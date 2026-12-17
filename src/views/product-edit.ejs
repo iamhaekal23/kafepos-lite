@@ -5,11 +5,21 @@
     <h1>Edit Data Produk</h1>
     <p class="page-subtitle">Perbarui informasi menu <strong><%= product.name %></strong> (<%= product.code %>).</p>
   </div>
-  <a href="/products" class="btn btn-secondary">Kembali</a>
+  <a href="/products" class="btn-soft">Kembali ke Produk</a>
 </div>
 
 <div class="card">
-  <form action="/products/<%= product.id %>/update" method="POST" class="form-grid">
+  <div class="section-title-group" style="margin-bottom: 1.15rem;">
+    <span class="section-icon icon-add" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20h9"/>
+        <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+      </svg>
+    </span>
+    <h2>Formulir Perubahan Menu</h2>
+  </div>
+
+  <form action="/products/<%= product.id %>/update" method="POST" class="form-grid edit-form-grid">
     <div class="form-group">
       <label for="code">Kode Produk</label>
       <input type="text" id="code" name="code" value="<%= product.code %>" required>
@@ -35,8 +45,8 @@
       <input type="number" id="stock" name="stock" value="<%= product.stock %>" required>
     </div>
     <div class="form-group actions">
-      <button type="submit" class="btn btn-accent">Simpan Perubahan</button>
-      <a href="/products" class="btn btn-secondary">Batal</a>
+      <button type="submit" class="btn btn-accent" style="height: 44px;">Simpan</button>
+      <a href="/products" class="btn btn-secondary" style="height: 44px;">Batal</a>
     </div>
   </form>
 </div>

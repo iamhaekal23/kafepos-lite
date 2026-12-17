@@ -5,10 +5,12 @@
     <h1>Riwayat Transaksi</h1>
     <p class="page-subtitle">Daftar seluruh nota penjualan yang tersimpan di sistem.</p>
   </div>
-  <a href="/cashier" class="btn btn-accent">+ Transaksi Baru</a>
+  <a href="/cashier" class="btn btn-accent">
+    Transaksi Baru
+  </a>
 </div>
 
-<div class="card">
+<div class="card card-flush">
   <div class="table-wrap">
     <table>
       <thead>
@@ -19,25 +21,40 @@
           <th class="text-right">Diskon</th>
           <th class="text-right">Pajak (10%)</th>
           <th class="text-right">Total Bayar</th>
-          <th>Aksi</th>
+          <th class="text-right">Aksi</th>
         </tr>
       </thead>
       <tbody>
         <% if (transactions.length === 0) { %>
           <tr>
-            <td colspan="7" class="empty-state">Belum ada riwayat transaksi.</td>
+            <td colspan="7" style="padding: 0;">
+              <div class="empty-state-box empty-state-history">
+                <div class="empty-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/>
+                    <path d="M14.5 9.5a2 2 0 0 0-2-2h-1a2 2 0 0 0 0 4h1a2 2 0 0 1 0 4h-1a2 2 0 0 1-2-2"/>
+                    <path d="M12 6v1.5"/>
+                    <path d="M12 15.5V17"/>
+                  </svg>
+                </div>
+                <div class="empty-title">Belum ada riwayat transaksi.</div>
+                <div class="empty-desc empty-desc-narrow">
+                  Nota penjualan yang telah diselesaikan di halaman kasir akan muncul secara otomatis di sini.
+                </div>
+              </div>
+            </td>
           </tr>
         <% } %>
         <% transactions.forEach((trx) => { %>
           <tr>
             <td><span class="code-chip"><%= trx.invoice_no %></span></td>
             <td><%= trx.created_at %></td>
-            <td class="text-right"><%= formatRupiah(trx.subtotal) %></td>
+            <td class="text-right price-cell"><%= formatRupiah(trx.subtotal) %></td>
             <td class="text-right"><%= trx.discount_percent %>%</td>
             <td class="text-right"><%= formatRupiah(trx.tax) %></td>
-            <td class="text-right"><strong><%= formatRupiah(trx.total) %></strong></td>
-            <td>
-              <a href="/transactions/<%= trx.id %>" class="btn btn-secondary btn-sm">Lihat Struk</a>
+            <td class="text-right price-cell"><%= formatRupiah(trx.total) %></td>
+            <td class="text-right">
+              <a href="/transactions/<%= trx.id %>" class="btn-soft">Lihat Struk</a>
             </td>
           </tr>
         <% }) %>
